@@ -96,4 +96,19 @@ Después de subir, abre la página real y confirma que el cambio salió. Si Jeff
 
 - GitHub no acepta archivos de más de 100 MB y la página completa debe pesar menos de 1 GB. Hoy pesa unos 280 MB.
 - Cada versión de un video queda guardada en el historial, así que sube los pesados una sola vez, ya listos.
-- Los archivos de trabajo (originales, capas de los diseños, música, videos retirados) no están aquí. Jeff tiene un respaldo aparte; pídeselos si hace falta rehacer un diseño.
+
+## Archivos de trabajo
+
+Los diseños en alta calidad, sus capas, la música y las versiones anteriores están en `respaldo-portafolio`, un repositorio **privado** de la misma cuenta. Su `README.md` dice qué hay en cada carpeta.
+
+- Hace falta solo para rehacer un diseño. Para textos, orden, enlaces o videos nuevos basta con este repositorio.
+- Si no está en la sesión, agrégalo o pídele a Jeff que lo elija al abrir el chat.
+- Pesa alrededor de 1 GB. Baja solo la carpeta que necesites:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/jeffcardenas/respaldo-portafolio /home/user/respaldo-portafolio
+cd /home/user/respaldo-portafolio && git sparse-checkout set --no-cone "/README.md" "/2 Archivos de trabajo/nescafe/"
+```
+
+- De allí a aquí solo pasa la pieza terminada. Nunca copies originales ni capas a este repositorio, porque es público.
+- Si haces un diseño nuevo, guarda sus archivos de trabajo allá.
