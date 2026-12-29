@@ -127,8 +127,12 @@ video{display:block;object-fit:cover}
 .ln b{font-size:clamp(23px,3.8vw,50px);font-weight:700;letter-spacing:-.045em;line-height:1.1;overflow-wrap:anywhere}.ln a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
 footer{background:#000}.fb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 40px;padding:20px var(--g) 28px;font-size:14px;color:#d0d0d0}footer .logo{color:#fff}footer p{max-width:60ch}footer p a{text-decoration:underline;text-underline-offset:2px}
 .wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 16px;border-radius:99px;background:#25d366;color:#06210f;font-weight:700;font-size:15px;letter-spacing:-.01em;box-shadow:0 8px 26px rgba(0,0,0,.35);transition:opacity .25s,transform .25s,visibility .25s}
-@media(min-width:761px){.wa{gap:0;padding:0 13px}.wa span{display:block;overflow:hidden;white-space:nowrap;max-width:230px;padding:0 9px 0 10px;transition:max-width .45s cubic-bezier(.22,1,.36,1),padding .45s cubic-bezier(.22,1,.36,1),opacity .25s}.wa.mini:not(:hover,:focus-visible) span{max-width:0;padding:0;opacity:0}}
-.wa svg{flex:none;width:30px;height:30px;fill:currentColor}.wa:hover{transform:translateY(-2px)}.wa.off{opacity:0;visibility:hidden;transform:translateY(12px)}
+.wa svg{flex:none;width:30px;height:30px;fill:currentColor}
+/* on computers the bar closes into a circle as the page scrolls. --k: 0 bar, 1 circle, set by the script. --w: width of the text. It moves even with animation effects turned off */
+@media(min-width:761px){.wa{--k:0;--t:var(--k);gap:0;height:calc(56px + 28px*var(--k));padding:0 calc(13px + 6.5px*var(--k))}.wa:is(:hover,:focus-visible){--t:0}
+.wa span{display:block;overflow:hidden;white-space:nowrap;width:calc((var(--w,190px) + 19px)*(1 - var(--t)));padding-left:calc(10px*(1 - var(--t)));opacity:calc(1 - 1.5*var(--t))}.wa svg{width:calc(30px + 15px*var(--k));height:calc(30px + 15px*var(--k))}
+.wa{transition:height .3s ease-out,padding .3s ease-out,opacity .25s,transform .25s,visibility .25s!important}.wa span{transition:width .3s ease-out,padding .3s ease-out,opacity .3s ease-out!important}.wa svg{transition:width .3s ease-out,height .3s ease-out!important}}
+.wa:hover{transform:translateY(-2px)}.wa.off{opacity:0;visibility:hidden;transform:translateY(12px)}
 @media(max-width:760px){.fb{padding-bottom:88px}.wa{width:58px;height:58px;padding:0;justify-content:center}.wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* player */
 dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#000;color:#fff}
@@ -340,7 +344,9 @@ $('#pz').onclick=()=>next(1);$('#px').onclick=()=>dl.close();$('#pp').onclick=()
 pv.onplay=pv.onpause=ui;pv.ontimeupdate=()=>{if(pv.duration)$('#pr').value=pv.currentTime/pv.duration*1000};$('#pr').oninput=e=>{if(pv.duration)pv.currentTime=e.target.value/1000*pv.duration*.995};
 dl.onclose=()=>{pv.pause();vis.forEach(play)};dl.onkeydown=e=>{if(e.target.id==='pr')return;if(e.key==='ArrowRight')next(1);if(e.key==='ArrowLeft')next(-1)};
 const wa=()=>{$('#wn').textContent=WA.num;$$('.wl').forEach(a=>a.href='https://wa.me/'+WA.num.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(own?WA.es:WA.en))};wa();
-const ws=new IntersectionObserver(e=>$('#wa').classList.toggle('off',e.at(-1).isIntersecting));ws.observe($('.ln'));addEventListener('scroll',()=>$('#wa').classList.toggle('mini',scrollY>240),{passive:true});
+const ws=new IntersectionObserver(e=>$('#wa').classList.toggle('off',e.at(-1).isIntersecting));ws.observe($('.ln'));
+const wk=()=>$('#wa').style.setProperty('--k',Math.min(1,Math.max(0,(scrollY-40)/520)).toFixed(3)),ww=()=>{const r=document.createRange();r.selectNodeContents($('#wa span'));$('#wa').style.setProperty('--w',Math.ceil(r.getBoundingClientRect().width)+'px')};
+addEventListener('scroll',wk,{passive:true});wk();ww();new MutationObserver(ww).observe($('#wa span'),{childList:true});document.fonts?.ready.then(ww);addEventListener('resize',ww);
 const facts=()=>{$('#facts').innerHTML=FACTS.map(f=>`<div><dt>${T(f.len,f.les)}${f.x?`<b>${T(f.x,f.xes)}</b>`:''}</dt><dd${f.en?'':' class="tbc"'}>${f.link?'<a class="wl" href="#contact">':''}${T(f.en||'To confirm',f.es||'Por confirmar')}${f.link?'</a>':''}</dd></div>`).join('');wa()};facts();
 // Cover: an editing panel drawn on two canvases. hc: tracks and animation curves. hd: playhead and everything that moves.
 // Rows: kind, name (en, es), colour, height, order in which they are dropped when there is little room (0: always there)
